@@ -108,8 +108,6 @@ function reset(error) {
     if (url) URL.revokeObjectURL(url);
     url = null;
     input.value = '';
-    byId('options').querySelectorAll('input,select').forEach(el => {el.value = el.defaultValue || '';});
-    setCommands();
     save.disabled = true;
     [titleLine.textContent, detail.textContent, statusLine.textContent] = initial;
     statusLine.classList.toggle('error', !!error);
@@ -126,7 +124,6 @@ function convert(files) {
     if (/[<>:"/\\|?*\x00-\x1f]|[. ]$/.test(file.name)) return reset('Choose a valid Windows file name.');
     outputName = file.name.replace(/(.+)\.[^.]+$/, '$1')+'.intunewin';
     titleLine.textContent = file.name;
-    setCommands(file.name);
     detail.textContent = (file.size/1048576).toLocaleString('en',{maximumFractionDigits:2})+' MiB';
     statusLine.textContent = 'Creating package…';
     try {
@@ -146,7 +143,7 @@ function convert(files) {
     } catch { reset('Unable to start the local converter. Check your browser settings.'); }
 }
 input.onchange = () => convert(input.files);
-byId('importBtn').onclick = drop.onclick = () => input.click();
+drop.onclick = () => input.click();
 clear.onclick = () => reset();
 save.onclick = () => {
     if (!url) return;
@@ -162,57 +159,3 @@ document.ondrop = e => {
     drop.classList.remove('active');
     convert(e.dataTransfer.files);
 };
-
-const dialog = byId('commands');
-const feedback = byId('feedback');
-byId('commandsBtn').onclick = () => {
-    feedback.textContent = '';
-    dialog.showModal();
-};
-dialog.onclick = e => {
-    const r = dialog.getBoundingClientRect();
-    if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
-};
-for (const button of dialog.querySelectorAll('[data-copy]')) {
-    button.onclick = async () => {
-        const field = byId(button.dataset.copy);
-        if (!field.value.trim()) {
-            field.focus();
-            feedback.textContent = 'Enter a command first.';
-            return;
-        }
-        try {
-            await navigator.clipboard.writeText(field.value);
-            feedback.textContent = 'Command copied.';
-        } catch {
-            field.focus();
-            field.select();
-            feedback.textContent = 'Press Ctrl+C or ⌘C to copy the selected command.';
-        }
-    };
-}
-dialog.oninput = () => { feedback.textContent = ''; };
-
-const setup = byId('setup'), source = byId('source'), output = byId('output');
-function setCommands(name) {
-    const file = name || 'setup.exe';
-    setup.value = file;
-    buildCommand();
-}
-function buildCommand() {
-    const parts = ['IntuneWinAppUtil.exe'];
-    for (const [flag,field] of [['-c',source],['-s',setup],['-o',output],['-a',byId('catalog')]]) {
-        const value = field.value.trim();
-        if (!value && flag === '-a') continue;
-        if (!value || /["%!\r\n]/.test(value)) {
-            byId('prep').value = '';
-            byId('prep').placeholder = 'Fill in required paths without quotes, % or !.';
-            return;
-        }
-        parts.push(flag, '"'+value.replace(/(\\+)$/, '$1$1')+'"');
-    }
-    if (byId('mode').value) parts.push(byId('mode').value);
-    byId('prep').value = parts.join(' ');
-}
-byId('options').addEventListener('input', buildCommand);
-setCommands();

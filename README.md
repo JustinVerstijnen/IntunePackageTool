@@ -2,7 +2,7 @@
 
 Open index.html in a current Edge or Chrome browser, or serve this folder over HTTPS. No build, backend or installation is required. Keep the assets folder next to index.html.
 
-Drop a single Windows installer or script into the box, then select Download. Clear cancels processing and discards the current package. The browser does not upload the input or run it.
+Click the box to select one Windows installer or script, or drop it there, then select Download. Clear cancels processing and discards the current package. The browser does not upload the input or run it.
 
 ## Scope
 
@@ -15,6 +15,6 @@ Drop a single Windows installer or script into the box, then select Download. Cl
 
 Based on Email Header Analyzer by Justin Verstijnen (see LICENSE).
 
-## Command line
+## External services
 
-Select Command line to build and copy a Windows Command Prompt command for Microsoft IntuneWinAppUtil.exe. The source and output folders are examples. Replace them with actual local folders. Nothing is executed or embedded. Clear or importing a new file resets the examples.
+The page loads Umami Cloud and Google AdSense using the same website ID, publisher ID and ad slot as Email Header Analyzer. The packager works locally without these services. No file names or file contents are passed to analytics by the packaging code.
