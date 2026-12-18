@@ -152,8 +152,8 @@ button svg {
 }
 
 
-.bulk-btn {background:var(--orange)}
-.bulk-btn:hover:not(:disabled) {background:#f0a957}
+.bulk-btn {background:#ffb6b6}
+.bulk-btn:hover:not(:disabled) {background:#f99c9c}
 .export-trigger {background:var(--green);width:100%}
 .export-trigger:hover:not(:disabled) {background:#7ccf95}
 #drop {
@@ -175,3 +175,25 @@ button svg {
 }
 
 .action-row button {color:#192f47}
+
+#commandsBtn {background:#ffd39e; white-space:nowrap; padding:0 12px}
+#commandsBtn:hover {background:#ffc280}
+dialog {width:min(610px,94vw); max-height:90dvh; padding:24px; color:var(--text); border:none; border-radius:12px; box-shadow:0 16px 70px #11224036}
+dialog::backdrop {background:#17233166; backdrop-filter:blur(3px)}
+dialog header, .copy-row {display:flex; align-items:center; gap:10px; justify-content:space-between}
+dialog button {color:#192f47; font-size:14px; padding:0 15px}
+dialog .close {font-size:25px; background:#edf1f6; width:34px; height:34px; padding:0}
+dialog .close:hover:not(:disabled) {background:#e1e8f1}
+dialog p, dialog small, #feedback {font-size:14px; line-height:1.5; color:#505963}
+dialog label {display:block; font-size:14px; font-weight:600; margin:15px 0 6px}
+dialog input, dialog textarea, dialog select {min-width:0; width:100%; padding:10px; font:14px/1.5 Consolas, monospace; color:var(--text); background:#f7f9fc; border:1px solid #cdd7e3; border-radius:5px}
+dialog textarea {resize:vertical; overflow-wrap:anywhere}
+dialog :is(input,textarea,select):focus {outline:2px solid #6f95c8}
+#feedback:empty {display:none}
+#feedback {margin-top:12px}
+@media(max-width:500px){dialog {padding:16px} .copy-row {gap:6px} dialog button {padding:0 10px}}
+
+.paths {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr)); gap:0 12px}
+.paths div {min-width:0}
+#options p {margin:10px 0 0}
+#options small {display:block; margin-top:6px; font-size:13px}

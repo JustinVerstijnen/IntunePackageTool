@@ -14,3 +14,7 @@ Drop a single Windows installer or script into the box, then select Download. Cl
 - The footer links to https://github.com/JustinVerstijnen/IntunePackageTool. Update it if publishing elsewhere.
 
 Based on Email Header Analyzer by Justin Verstijnen (see LICENSE).
+
+## Command line
+
+Select Command line to build and copy a Windows Command Prompt command for Microsoft IntuneWinAppUtil.exe. The source and output folders are examples. Replace them with actual local folders. Nothing is executed or embedded. Clear or importing a new file resets the examples.
